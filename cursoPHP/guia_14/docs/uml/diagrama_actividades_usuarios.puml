@@ -1,0 +1,59 @@
+@startuml diagrama_actividades_usuarios
+' Guía 13 - Gráfica 1: Diagrama de Actividades MVC - Listado de Usuarios
+' Los nombres coinciden con el código del proyecto:
+'   UsuarioController::listarUsuarios()  ->  UsuarioModel::obtenerTodosUsuarios()
+' Se agrega la verificación de sesión (SessionGuard::proteger()) porque
+' usuarios.php es una vista privada desde la Guía 12.
+
+title Diagrama de Actividades MVC - Listado de Usuarios
+
+start
+
+:Usuario accede a Usuarios
+(index.php?action=usuarios);
+:FormularioController
+resuelve la navegación
+(traerPaginaController());
+:Enlaces.php localiza
+views/modules/usuarios.php;
+:usuarios.php;
+
+:SessionGuard::proteger();
+if (¿Sesión activa?) then (No)
+    :Redirige a
+    index.php?action=login&error=unauthorized;
+    stop
+else (Sí)
+endif
+
+:Solicita datos al
+UsuarioController
+(listarUsuarios());
+:UsuarioController;
+:Invoca UsuarioModel
+(obtenerTodosUsuarios());
+:UsuarioModel;
+:Conecta mediante PDO
+(Conexion::conectar());
+:Consulta tabla usuarios
+SELECT id, usuario, email, fecha_registro
+FROM usuarios ORDER BY id DESC;
+:fetchAll(PDO::FETCH_ASSOC);
+
+if (¿Registros encontrados?) then (Sí)
+    :Retorna colección
+    de usuarios;
+    :Renderiza tabla HTML
+    (foreach ... endforeach
+    + Views\e() en cada campo);
+else (No)
+    :Retorna array vacío [];
+    :Muestra mensaje
+    "No se encontraron registros
+    de usuarios en la base de datos";
+endif
+
+:Enviar respuesta al navegador;
+
+stop
+@enduml

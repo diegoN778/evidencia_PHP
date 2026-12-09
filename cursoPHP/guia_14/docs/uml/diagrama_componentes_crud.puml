@@ -1,0 +1,64 @@
+@startuml diagrama_componentes_crud
+' Guía 14 - Gráfica 18: Diagrama de Componentes UML - Arquitectura MVC CRUD Completa
+title Arquitectura MVC Actual del Proyecto
+
+package "Capa de Control (Controllers)" {
+    component "FrontController (index.php)" as FC
+    component "FormularioController" as FormC
+    component "AuthController" as AuthC
+    component "UsuarioController" as UsrC
+}
+
+package "Capa de Presentación (Views)" {
+    component "template.php" as Tpl
+    component "login.php" as Login
+    component "dashboard.php" as Dash
+    component "registro.php" as Reg
+    component "usuarios.php" as Usr
+    component "editar.php" as Edit
+}
+
+package "Capa de Modelo y Datos (Models)" {
+    component "UsuarioModel" as UM
+    component "Conexion (PDO)" as Con
+    component "Enlaces (lista blanca)" as Enl
+}
+
+package "Seguridad (Middleware)" {
+    component "SessionGuard" as SG
+}
+
+component "helpers.php\nViews\\e()" as Help
+
+database "MySQL Database" {
+    component "Tabla: usuarios\n(activo = 1 / 0)" as Tabla
+}
+
+FC --> FormC
+FormC --> Tpl : carga plantilla
+FormC --> Enl : valida ruta
+FormC --> Login : renderiza
+FormC --> Dash : renderiza
+FormC --> Usr : renderiza
+FormC --> Edit : precarga
+FormC ..> UsrC : borrar (eliminarUsuario)
+
+Login ..> AuthC : autentica
+Reg ..> UsrC : registrar
+Usr ..> UsrC : listar
+Edit ..> UsrC : obtener / actualizar
+
+Usr ..> Help : escapa salidas
+Edit ..> Help : escapa salidas
+
+Dash ..> SG : protege
+Usr ..> SG : protege
+Edit ..> SG : protege
+FormC ..> SG : protege borrar
+AuthC --> SG
+
+AuthC --> UM
+UsrC --> UM
+UM --> Con
+Con --> Tabla
+@enduml

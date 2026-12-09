@@ -1,0 +1,60 @@
+@startuml diagrama_paquetes
+' Diagrama de paquetes del proyecto MVC (Guía 13, actualizado en la Guía 14)
+title Estructura del Proyecto MVC con Autenticación y PDO
+
+package "guia_14" {
+
+    package "config" {
+        file "Database.php" as Database
+    }
+
+    package "controllers" {
+        file "FormularioController.php" as FormCtrl
+        file "AuthController.php" as AuthCtrl
+        file "UsuarioController.php" as UsrCtrl
+        file "PaginasController.php" as PagCtrl
+    }
+
+    package "models" {
+        file "Conexion.php" as Conexion
+        file "Enlaces.php" as Enlaces
+        file "UsuarioModel.php" as UsrModel
+    }
+
+    package "middleware" {
+        file "SessionGuard.php" as Guard
+    }
+
+    package "views" {
+        file "helpers.php" as Helpers
+        file "template.php" as Template
+        package "modules" {
+            file "nav.php"
+            file "registro.php" as Registro
+            file "login.php"
+            file "dashboard.php"
+            file "usuarios.php" as Usuarios
+            file "editar.php" as Editar
+            file "error404.php"
+        }
+    }
+
+    file "index.php" as Index
+}
+
+Index ..> Template : carga
+Index ..> Helpers : require_once
+Template ..> FormCtrl : traerPaginaController()
+FormCtrl ..> Enlaces : lista blanca
+FormCtrl ..> AuthCtrl : login() / logout()
+Registro ..> UsrCtrl : registrarUsuario()
+Usuarios ..> UsrCtrl : listarUsuarios()
+Usuarios ..> Helpers : e()
+Usuarios ..> Guard : proteger()
+Editar ..> UsrCtrl : obtenerUsuarioPorId()\nactualizarUsuario()
+Editar ..> Helpers : e()
+FormCtrl ..> UsrCtrl : eliminarUsuario()
+UsrCtrl ..> UsrModel
+AuthCtrl ..> UsrModel
+UsrModel --|> Conexion
+@enduml

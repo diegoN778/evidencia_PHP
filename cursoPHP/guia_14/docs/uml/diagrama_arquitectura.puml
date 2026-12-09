@@ -1,0 +1,18 @@
+@startuml diagrama_arquitectura
+' Guía 14 - Diagrama de Arquitectura MVC (CRUD completo con Borrado Lógico)
+actor Usuario
+
+package "MVC" {
+    rectangle "Vista\nregistro.php\nlogin.php\ndashboard.php\nusuarios.php\neditar.php\n(helpers.php: Views\\e())" as Vista
+    rectangle "FormularioController (Navegación)\nAuthController (Autenticación)\nUsuarioController (CRUD de usuarios)" as Controladores
+    rectangle "UsuarioModel\nregistrarUsuarioModel()\nobtenerPorEmail()\nobtenerTodosUsuarios()\nobtenerUsuarioPorId()\nactualizarUsuario()\neliminarUsuario() (soft delete)" as Modelo
+    rectangle "Conexion PDO" as Conexion
+    database "MySQL\nusuarios (activo)" as BD
+}
+
+Usuario --> Vista
+Vista --> Controladores
+Controladores --> Modelo
+Modelo --> Conexion
+Conexion --> BD
+@enduml
