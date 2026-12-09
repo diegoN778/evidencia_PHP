@@ -1,0 +1,4 @@
+[09-Dec-2026 19:53:04 Europe/Berlin] Error en obtenerCategoriasModel: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cursophp_adso.categorias' doesn't exist
+[09-Dec-2026 19:53:05 Europe/Berlin] Error en obtenerCategoriasModel: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cursophp_adso.categorias' doesn't exist
+[09-Dec-2026 19:53:19 Europe/Berlin] Error en obtenerCategoriasModel: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cursophp_adso.categorias' doesn't exist
+[09-Dec-2026 19:53:22 Europe/Berlin] Error en obtenerCategoriasModel: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cursophp_adso.categorias' doesn't exist
