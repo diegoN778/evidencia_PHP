@@ -1,0 +1,56 @@
+@startuml diagrama_paquetes
+' Guía 13 - Gráfica 2: Diagrama de paquetes del proyecto MVC
+title Estructura del Proyecto MVC con Autenticación y PDO
+
+package "guia_13" {
+
+    package "config" {
+        file "Database.php" as Database
+    }
+
+    package "controllers" {
+        file "FormularioController.php" as FormCtrl
+        file "AuthController.php" as AuthCtrl
+        file "UsuarioController.php" as UsrCtrl
+        file "PaginasController.php" as PagCtrl
+    }
+
+    package "models" {
+        file "Conexion.php" as Conexion
+        file "Enlaces.php" as Enlaces
+        file "UsuarioModel.php" as UsrModel
+    }
+
+    package "middleware" {
+        file "SessionGuard.php" as Guard
+    }
+
+    package "views" {
+        file "helpers.php" as Helpers
+        file "template.php" as Template
+        package "modules" {
+            file "nav.php"
+            file "registro.php" as Registro
+            file "login.php"
+            file "dashboard.php"
+            file "usuarios.php" as Usuarios
+            file "error404.php"
+        }
+    }
+
+    file "index.php" as Index
+}
+
+Index ..> Template : carga
+Index ..> Helpers : require_once
+Template ..> FormCtrl : traerPaginaController()
+FormCtrl ..> Enlaces : lista blanca
+FormCtrl ..> AuthCtrl : login() / logout()
+Registro ..> UsrCtrl : registrarUsuario()
+Usuarios ..> UsrCtrl : listarUsuarios()
+Usuarios ..> Helpers : e()
+Usuarios ..> Guard : proteger()
+UsrCtrl ..> UsrModel
+AuthCtrl ..> UsrModel
+UsrModel --|> Conexion
+@enduml
