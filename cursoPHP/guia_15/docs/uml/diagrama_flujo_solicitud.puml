@@ -1,0 +1,29 @@
+@startuml diagrama_flujo_solicitud
+' Guía 15 - Gráfica 9: Diagrama de Flujo de Solicitud Refactorizado
+title Flujo General de una Solicitud
+
+start
+:Usuario realiza solicitud;
+:index.php;
+:SessionGuard::iniciarSesion();
+:RouterController::dispatch();
+
+if (¿Acción especial?) then (Sí)
+    if (validarLogin) then (Sí)
+        :AuthController::login();
+    elseif (borrar) then (Sí)
+        :SessionGuard::proteger();
+        :UsuarioController::eliminarUsuario(id);
+    else (salir / logout)
+        :AuthController::logout();
+    endif
+    :Redirección (header + exit);
+else (No)
+    :FormularioController::cargarPlantilla();
+    :traerPaginaController():
+    resolver vista con Enlaces (lista blanca);
+    :Renderizar template.php;
+endif
+
+stop
+@enduml

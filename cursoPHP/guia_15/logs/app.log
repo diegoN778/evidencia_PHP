@@ -1,0 +1,1 @@
+[04-Dec-2026 21:40:13 Europe/Berlin] Error en UsuarioModel::registrarUsuarioModel - SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'angel' for key 'usuario'

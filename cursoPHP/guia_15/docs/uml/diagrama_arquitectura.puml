@@ -1,0 +1,50 @@
+@startuml diagrama_arquitectura
+' Guía 15 - Gráfica 7: Diagrama de Arquitectura MVC Refactorizada
+title Arquitectura MVC Refactorizada
+
+actor Usuario
+
+package "Controladores" {
+    component "RouterController" as Router
+    component "FormularioController" as FormC
+    component "AuthController" as AuthC
+    component "UsuarioController" as UsrC
+}
+
+package "Vista (Views)" {
+    component "template.php" as Tpl
+    component "registro.php" as Reg
+    component "login.php" as Login
+    component "dashboard.php" as Dash
+    component "usuarios.php" as Usr
+    component "editar.php" as Edit
+}
+
+package "Middleware" {
+    component "SessionGuard" as SG
+}
+
+package "Modelo" {
+    component "UsuarioModel" as UM
+    component "Conexion PDO" as Con
+}
+
+database "MySQL\nCursoPHP.usuarios" as BD
+
+Usuario --> Router
+Router --> FormC
+Router --> AuthC
+Router --> UsrC
+
+FormC --> Tpl
+AuthC --> SG
+AuthC --> UM
+UsrC --> UM
+UM --> Con
+Con --> BD
+
+Dash ..> SG : protege
+Usr ..> SG : protege
+Edit ..> SG : protege
+Router ..> SG : protege borrar
+@enduml

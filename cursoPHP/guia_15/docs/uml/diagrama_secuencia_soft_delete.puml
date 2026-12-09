@@ -1,0 +1,33 @@
+@startuml diagrama_secuencia_soft_delete
+' Guía 15 - Gráfica 10: Diagrama de Secuencia de Soft Delete (actualizado)
+' Se agregan la verificación de sesión y la validación del id que hace el código.
+
+actor Usuario
+participant "usuarios.php" as Vista
+participant "RouterController" as Router
+participant "SessionGuard" as SG
+participant "UsuarioController" as UC
+participant "UsuarioModel" as UM
+database "MySQL" as DB
+
+Usuario -> Vista : Clic Eliminar
+Vista -> Vista : confirm('¿Está seguro de eliminar este usuario?')
+Vista -> Router : GET index.php?action=borrar&id=4
+activate Router
+Router -> SG : proteger()
+SG --> Router : sesión válida
+Router -> Router : filter_input(id, FILTER_VALIDATE_INT)
+Router -> UC : eliminarUsuario(4)
+activate UC
+UC -> UM : eliminarUsuario(4)
+activate UM
+UM -> DB : UPDATE usuarios SET activo = 0\nWHERE id = :id AND activo = 1
+DB --> UM : OK (1 fila)
+UM --> UC : true
+deactivate UM
+UC --> Router : true
+deactivate UC
+Router --> Vista : Redirección index.php?action=usuarios&status=deleted
+deactivate Router
+Vista --> Usuario : "Usuario eliminado correctamente (borrado lógico)."
+@enduml

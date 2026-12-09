@@ -1,0 +1,49 @@
+@startuml diagrama_paquetes
+' Guía 15 - Gráfica 8: Estructura Física del Proyecto Refactorizado
+title Estructura Física del Proyecto Refactorizado
+
+package "guia_15" {
+
+    package "config" {
+        file "Database.php"
+    }
+
+    package "controllers" {
+        file "RouterController.php"
+        file "FormularioController.php"
+        file "UsuarioController.php"
+        file "AuthController.php"
+        file "PaginasController.php"
+    }
+
+    package "models" {
+        file "Conexion.php"
+        file "Enlaces.php"
+        file "UsuarioModel.php"
+    }
+
+    package "middleware" {
+        file "SessionGuard.php"
+    }
+
+    package "views" {
+        file "helpers.php"
+        file "template.php"
+        package "modules" {
+            file "nav.php"
+            file "registro.php"
+            file "login.php"
+            file "dashboard.php"
+            file "usuarios.php"
+            file "editar.php"
+            file "error404.php"
+        }
+        package "partials" {
+            file "header.php"
+            file "footer.php"
+        }
+    }
+
+    file "index.php"
+}
+@enduml

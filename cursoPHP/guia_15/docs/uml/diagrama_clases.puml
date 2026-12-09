@@ -1,0 +1,85 @@
+@startuml diagrama_clases
+' Guía 15 - Gráfica 11: Diagrama de Clases - Proyecto MVC Refactorizado
+title Diagrama de Clases - Proyecto MVC Refactorizado
+skinparam classAttributeIconSize 0
+
+package "Controllers" {
+    class RouterController {
+        +{static} dispatch(): void
+        -{static} borrarUsuario(): void
+    }
+
+    class FormularioController {
+        +cargarPlantilla(): void
+        +traerPaginaController(): void
+    }
+
+    class UsuarioController {
+        +{static} registrarUsuario(): void
+        +{static} listarUsuarios(): array
+        +{static} obtenerUsuarioPorId(id: int): array|false
+        +{static} actualizarUsuario(): void
+        +{static} eliminarUsuario(id: int): bool
+        -{static} validarDatos(usuario: string, email: string): ?string
+        -{static} mostrarError(mensaje: string): void
+    }
+
+    class AuthController {
+        -usuarioModel: UsuarioModel
+        +login(): void
+        +logout(): void
+    }
+
+    class PaginasController {
+        +{static} paginaActual(): string
+        +{static} claseActiva(pagina: string): string
+    }
+}
+
+package "Models" {
+    class Conexion {
+        -host: string
+        -port: int
+        -dbName: string
+        -user: string
+        -password: string
+        -charset: string
+        +conectar(): ?PDO
+    }
+
+    class UsuarioModel {
+        +{static} registrarUsuarioModel(tabla: string, datos: array): bool
+        +obtenerPorEmail(email: string): array|false
+        +obtenerTodosUsuarios(): array
+        +obtenerUsuarioPorId(id: int): array|false
+        +actualizarUsuario(id: int, datos: array): bool
+        +eliminarUsuario(id: int): bool
+    }
+
+    class Enlaces {
+        +{static} obtenerRutaModulo(enlace: string): string
+    }
+}
+
+package "Middleware" {
+    class SessionGuard {
+        +{static} iniciarSesion(): void
+        +{static} proteger(): void
+    }
+}
+
+package "Helpers (views/helpers.php)" {
+    class helpers <<function>> {
+        +e(value: ?string): string
+    }
+}
+
+RouterController --> AuthController
+RouterController --> UsuarioController
+RouterController --> SessionGuard
+FormularioController --> Enlaces
+UsuarioController --> UsuarioModel
+AuthController --> UsuarioModel
+AuthController --> SessionGuard
+UsuarioModel --|> Conexion
+@enduml
